@@ -7,6 +7,11 @@ from typing import Dict, List, Optional
 from telegram import Update, InlineKeyboardButton, InlineKeyboardMarkup
 from telegram.ext import Application, CommandHandler, CallbackQueryHandler, MessageHandler, filters, ContextTypes
 
+# ADD THESE NEW DEBUG LINES
+print("=" * 50)
+print("STARTING JAPANESE GRAMMAR BOT")
+print("=" * 50)
+print("All imports successful")
 # Enable logging
 logging.basicConfig(format='%(asctime)s - %(name)s - %(levelname)s - %(message)s', level=logging.INFO)
 logger = logging.getLogger(__name__)
@@ -586,18 +591,31 @@ class JapaneseGrammarBot:
         application.run_polling()
 
 if __name__ == "__main__":
-    # Get token from environment variable (for Railway deployment)
-    BOT_TOKEN = os.environ.get('BOT_TOKEN')
-
-if not BOT_TOKEN:
-    print("Error: BOT_TOKEN environment variable not set!")
-    exit(1)
+    print("Reached main execution block")
     
+    # Check for bot token
+    print("Checking for BOT_TOKEN environment variable...")
+    BOT_TOKEN = os.environ.get('BOT_TOKEN')
+    
+    if not BOT_TOKEN:
+        print("ERROR: BOT_TOKEN environment variable not found!")
+        print("Make sure you set it in Railway Variables tab")
+        exit(1)
+    else:
+        print(f"BOT_TOKEN found: {BOT_TOKEN[:10]}...")
+    
+    print("Creating bot instance...")
     try:
         bot = JapaneseGrammarBot(BOT_TOKEN)
+        print("Bot instance created successfully")
+        print(f"Loaded {len(bot.grammar_points)} grammar points")
+        print("Starting bot polling...")
         bot.run()
     except KeyboardInterrupt:
-        print("\n👋 Bot stopped by user")
+        print("\nBot stopped by user")
     except Exception as e:
-        print(f"❌ Error starting bot: {e}")
-        print("🔍 Check your bot token and internet connection")
+        print(f"ERROR starting bot: {e}")
+        # Print detailed error information
+        import traceback
+        print("Detailed error:")
+        traceback.print_exc()
