@@ -2,6 +2,7 @@ import logging
 import json
 import random
 import re
+import os
 from typing import Dict, List, Optional
 from telegram import Update, InlineKeyboardButton, InlineKeyboardMarkup
 from telegram.ext import Application, CommandHandler, CallbackQueryHandler, MessageHandler, filters, ContextTypes
@@ -585,8 +586,8 @@ class JapaneseGrammarBot:
         application.run_polling()
 
 if __name__ == "__main__":
-    # Replace with your actual bot token from BotFather
-  BOT_TOKEN = os.environ.get('BOT_TOKEN')
+    # Get token from environment variable (for Railway deployment)
+    BOT_TOKEN = os.environ.get('BOT_TOKEN')
 
 if not BOT_TOKEN:
     print("Error: BOT_TOKEN environment variable not set!")
